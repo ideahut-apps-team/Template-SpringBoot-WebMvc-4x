@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.orm.jpa.JpaTransactionManager;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
@@ -26,12 +27,12 @@ class TrxManagerSecondaryConfig {
 	static final String PREFIX = "secondary";
 	
 	@Bean(PREFIX + "EntityManagerFactory")
-	EntityManagerFactory entityManagerFactory(
+	LocalContainerEntityManagerFactoryBean entityManagerFactory(
 		AppProperties appProperties
 	) {
 		AppProperties.TrxMain trxMain = appProperties.getTrxManager().getSecondary();
 		AppProperties.TrxAudit trxAudit = ObjectHelper.useOrDefault(trxMain.getAudit(), AppProperties.TrxAudit::new);
-		return HibernateHelper.createEntityManagerFactory(
+		return HibernateHelper.createLocalContainerEntityManagerFactoryBean(
 			TrxDatasource.getDefinition(trxMain.getDatasource()), 
 			trxMain, 
 			trxAudit.getId(), 

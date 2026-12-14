@@ -14,7 +14,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.1</version>
+		<version>4.2.0</version>
 		<relativePath/>
 	</parent>
 	
@@ -22,20 +22,21 @@
 		<image-name>Template-SpringBoot-WebMvc-4x</image-name>
 		<main-class>net.ideahut.springboot.template.Application</main-class>
 		
-		<maven.test.skip>true</maven.test.skip>
+		<java.version>17</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<maven.compiler.target>17</maven.compiler.target>
-        <maven.compiler.source>17</maven.compiler.source>
-        <java.version>17</java.version>
+		<maven.compiler.target>${java.version}</maven.compiler.target>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.parameters>true</maven.compiler.parameters>
+        <maven.test.skip>true</maven.test.skip>
 
         <version.agroal>2.3</version.agroal>
 		<version.apache-httpmime>4.5.14</version.apache-httpmime>
 		<version.apache-poi>5.5.0</version.apache-poi>
         <version.commons-io>2.21.0</version.commons-io>
-        <version.fory>1.7.3</version.fory>
+        <version.fory>1.7.8</version.fory>
         <version.hessian>4.0.66</version.hessian>
-        <version.ideahut>26.09.16</version.ideahut>
+        <version.ideahut>26.12.12</version.ideahut>
         <version.jakarta.mail>2.0.2</version.jakarta.mail>
         <version.jasperreports>6.21.5</version.jasperreports>
         <version.jbcrypt>0.4</version.jbcrypt>
@@ -56,7 +57,7 @@
 		</dependency>
 		<dependency>
 			<groupId>net.ideahut</groupId>
-			<artifactId>ideahut-springboot-4.1x.1</artifactId>
+			<artifactId>ideahut-springboot-4.2x.1</artifactId>
 			<version>${version.ideahut}</version>
 		</dependency>
 
@@ -428,10 +429,14 @@
 				    <buildArgs>
 						<buildArg>-Ob</buildArg>
 						<buildArg>-march=compatibility</buildArg>
-						<buildArg>-J-Xmx12g</buildArg>
+						<buildArg>-J-XX:-UseParallelGC</buildArg>
+    					<buildArg>-J-XX:+UseG1GC</buildArg>
+						<buildArg>-J-Xmx9g</buildArg>
 						<buildArg>-R:MaxHeapSize=1024m</buildArg>
+						<buildArg>--parallelism=4</buildArg> <!-- sesuaikan dengan jumlah processor yang tersedia, disarankan tidak dipakai semua !-->
 						<buildArg>--verbose</buildArg>
           				<buildArg>-H:+ReportExceptionStackTraces</buildArg>
+          				<buildArg>-H:+SharedArenaSupport</buildArg>
        				</buildArgs>
        				<mainClass>${main-class}</mainClass>
 				</configuration>
@@ -456,7 +461,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-jar-plugin</artifactId>
-				<version>3.4.2</version><!--$NO-MVN-MAN-VER$-->
+				<version>3.4.2</version>
 				<configuration>
 					<archive>
 						<manifest>

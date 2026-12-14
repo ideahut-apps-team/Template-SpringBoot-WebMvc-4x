@@ -7,8 +7,9 @@
 |Artifact|Spring Boot|
 |:---------:|:----------:|
 |__ideahut-springboot-4x__|<small>(wajib di semua spring boot versi 4)</small>|
-|ideahut-springboot-4.0x.1|__4.0.0 - 4.0.8__|
-|ideahut-springboot-4.1x.1|__4.1.0 - 4.1.1__|
+|ideahut-springboot-4.0x.1|__4.0.0 - 4.0.10__|
+|ideahut-springboot-4.1x.1|__4.1.0 - 4.1.3__|
+|ideahut-springboot-4.2x.1|__4.2.0 -__|
 
 ##
 
@@ -17,6 +18,7 @@
     ```yaml
     pom-4.0x.1.xml
     pom-4.1x.1.xml
+    pom-4.2x.1.xml
     ```
 * Pastikan artifact yang digunakan sesuai dengan versi Spring Boot (lihat tabel artifact di atas).
 * Edit file __pom.xml__ dengan mengubah versi __'spring-boot-starter-parent'__ sesuai dengan versi yang diinginkan.
@@ -24,7 +26,7 @@
     <parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.1</version> <!-- Ubah bagian ini -->
+		<version>4.2.0</version> <!-- Ubah bagian ini -->
 		<relativePath/>
 	</parent>
     ```
@@ -101,6 +103,7 @@
     ```shell
     $JAVA_HOME/bin/java \
     -Dspring.aot.enabled=true \
+    -Dideahut.invoker.type.default=REFLECT \
     -agentlib:native-image-agent=config-merge-dir=./src/main/resources/META-INF/native-image \
     -jar target/Template-SpringBoot-WebMvc-4x-1.0.0.jar
     ```

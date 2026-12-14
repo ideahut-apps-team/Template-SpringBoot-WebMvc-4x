@@ -504,8 +504,10 @@ logging:
         console: '%d %p [%X{traceId}] %F\(%M:%L\) : %msg%n'
         file: '%d %p [%X{traceId}] %F\(%M:%L\) : %msg%n'
     level:
+        org.hibernate: INFO
+        org.hibernate.session.metrics: DEBUG
+        org.hibernate.statistics: DEBUG
         org:
-            hibernate: INFO
             springframework: INFO
             apache:
                 fory: OFF
@@ -913,13 +915,16 @@ config:
                 #- net.ideahut.springboot.api.entity.ApiCrud
                 #- net.ideahut.springboot.api.entity.ApiCrudExclude
                 #- net.ideahut.springboot.api.entity.ApiCrudField
+                #- net.ideahut.springboot.api.entity.ApiGate
+                #- net.ideahut.springboot.api.entity.ApiGateParam
                 #- net.ideahut.springboot.api.entity.ApiItemCrud
                 #- net.ideahut.springboot.api.entity.ApiItemRequest
                 #- net.ideahut.springboot.api.entity.ApiProvider
-                #- net.ideahut.springboot.api.entity.ApiProviderConfig
                 #- net.ideahut.springboot.api.entity.ApiProviderCrud
                 #- net.ideahut.springboot.api.entity.ApiProviderCrudAction
                 #- net.ideahut.springboot.api.entity.ApiProviderCrudFilter
+                #- net.ideahut.springboot.api.entity.ApiProviderGate
+                #- net.ideahut.springboot.api.entity.ApiProviderGateConfig
                 #- net.ideahut.springboot.api.entity.ApiProviderHost
                 #- net.ideahut.springboot.api.entity.ApiProviderRequest
                 #- net.ideahut.springboot.api.entity.ApiRole
