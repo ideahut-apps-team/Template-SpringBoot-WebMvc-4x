@@ -83,7 +83,7 @@
     ```shell
     export GRAALVM_HOME=/Library/Java/JavaVirtualMachines/aarch64/bellsoft-liberica-vm-full-openjdk25-25.0.5.1/Contents/Home
     export JAVA_HOME=$GRAALVM_HOME
-    export MAVEN_HOME=/opt/macdev/maven/3.9.16
+    export MAVEN_HOME=/opt/macdev/maven/3.10.3
     export PATH=$PATH:$GRAALVM_HOME/bin:$MAVEN_HOME/bin
     ```
 * Masuk ke directory project.
