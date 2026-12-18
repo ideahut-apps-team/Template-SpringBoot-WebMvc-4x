@@ -9339,7 +9339,13 @@
       "parameterTypes" : [ "java.util.concurrent.ScheduledExecutorService" ]
     } ]
   }, {
+    "type" : "java.util.concurrent.Executors$RunnableAdapter"
+  }, {
+    "type" : "java.util.concurrent.FutureTask"
+  }, {
     "type" : "java.util.concurrent.RejectedExecutionHandler"
+  }, {
+    "type" : "java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask"
   }, {
     "type" : "java.util.concurrent.ThreadFactory",
     "methods" : [ {
@@ -12319,6 +12325,8 @@
       "name" : "setType",
       "parameterTypes" : [ "net.ideahut.springboot.entity.EntityIdType" ]
     } ]
+  }, {
+    "type" : "net.ideahut.springboot.admin.HelperAdmin"
   }, {
     "type" : "net.ideahut.springboot.admin.HelperRole$InAdminRole",
     "methods" : [ {
